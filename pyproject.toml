@@ -1,0 +1,49 @@
+[project]
+name = "tvb-root-uv"
+version = "3.0.0a1"
+description = "Fork of the-virtual-brain/tvb-root for easy setup using uv."
+readme = "README.md"
+requires-python = "==3.11.*"
+dependencies = [
+    "matplotlib==3.11.*",
+    "tvb_build",
+    "tvb_contrib",
+    "tvb-data",
+    "tvb_framework",
+    "tvb_library",
+    "tvb_storage",
+]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project.scripts]
+tvb = "wrapper:tvb"
+
+[tool.uv]
+package = true
+
+[tool.setuptools]
+py-modules = ["wrapper"]
+packages = ["tvb_bin", "tvb_bin.tvb_bin"]
+
+[tool.uv.sources]
+tvb-build = {workspace = true}
+tvb-contrib = {workspace = true}
+tvb-data = { git = "https://gitlab.ebrains.eu/ri/tech-hub/apps/tvb/tvb-data.git" }
+tvb-framework = {workspace = true}
+tvb-library = {workspace = true}
+tvb-storage = {workspace = true}
+
+[tool.uv.workspace]
+members = [
+    "tvb_build",
+    "tvb_contrib",
+    "tvb_framework",
+    "tvb_library",
+    "tvb_storage"
+]
+
+[tool.uv.extra-build-dependencies]
+syncrypto = ["cryptography", "lockfile"]

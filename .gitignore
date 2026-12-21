@@ -35,3 +35,9 @@ coverage.xml
 
 # virtual environments
 .venv/
+
+# Compiled libraries
+/tvb_library/cpp/*.a
+
+# uv lockfile
+uv.lock
